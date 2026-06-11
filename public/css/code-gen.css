@@ -1,0 +1,116 @@
+/**
+ * code-gen.css — 代码生成模块样式
+ * 需求输入区、代码展示区、操作按钮
+ */
+
+/* ═══════ 代码生成容器 ═══════ */
+.code-gen-container {
+  background: var(--color-bg-white);
+  border-radius: var(--border-radius-lg);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  padding: 24px;
+}
+
+.code-gen-header {
+  margin-bottom: 24px;
+}
+
+.code-gen-header h2 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.code-gen-desc {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+/* ═══════ 需求输入区 ═══════ */
+.code-gen-form {
+  margin-bottom: 24px;
+}
+
+.code-requirement-input {
+  width: 100%;
+  padding: 14px 16px;
+  font-size: 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  background: var(--color-bg-input);
+  resize: vertical;
+  font-family: inherit;
+  line-height: 1.6;
+  transition: border-color var(--transition);
+  margin-top: 8px;
+}
+
+.code-requirement-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-light);
+}
+
+.code-requirement-input::placeholder {
+  color: var(--color-text-light);
+}
+
+.code-gen-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+}
+
+.char-count {
+  font-size: 12px;
+  color: var(--color-text-light);
+}
+
+/* ═══════ 代码展示区 ═══════ */
+.code-output-area {
+  margin-top: 24px;
+}
+
+.code-output-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.code-output-header h3 {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.code-block {
+  background: var(--color-code-bg);
+  color: var(--color-code-text);
+  padding: 20px 24px;
+  border-radius: var(--border-radius);
+  overflow-x: auto;
+  font-family: 'Fira Code', 'Cascadia Code', Consolas, 'Courier New', monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+.code-block code {
+  font-family: inherit;
+}
+
+/* ═══════ 加载状态 ═══════ */
+.code-gen-loading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 0;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  justify-content: center;
+}

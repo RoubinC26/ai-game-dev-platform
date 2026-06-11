@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI游戏开发辅助平台</title>
+
+  <!-- 样式文件 -->
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/chat.css">
+  <link rel="stylesheet" href="css/code-gen.css">
+  <link rel="stylesheet" href="css/history.css">
+  <link rel="stylesheet" href="css/project.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/analysis.css">
+</head>
+<body>
+
+  <!-- ═══════════════ 顶部导航栏 ═══════════════ -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">🎮</span>
+        <span class="logo-text">AI游戏开发辅助平台</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 16px;">
+        <div class="user-info hidden" id="userInfo">
+          <span class="username" id="displayUsername"></span>
+          <button class="btn-logout" id="btnLogout">退出</button>
+        </div>
+        <nav class="nav-tabs" id="navTabs">
+          <button class="nav-tab active" data-tab="chat">
+            <span class="tab-icon">💬</span>
+            <span>AI对话</span>
+          </button>
+          <button class="nav-tab" data-tab="codeGen">
+            <span class="tab-icon">⚡</span>
+            <span>代码生成</span>
+          </button>
+          <button class="nav-tab" data-tab="history">
+            <span class="tab-icon">📋</span>
+            <span>历史记录</span>
+          </button>
+          <button class="nav-tab" data-tab="project">
+            <span class="tab-icon">📁</span>
+            <span>项目管理</span>
+          </button>
+          <button class="nav-tab" data-tab="analysis">
+            <span class="tab-icon">🔍</span>
+            <span>项目分析</span>
+          </button>
+          <button class="nav-tab" data-tab="auth">
+            <span class="tab-icon">🔐</span>
+            <span>登录</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════ 主内容区 ═══════════════ -->
+  <main class="main-content">
+
+    <!-- ──────── AI对话模块 ──────── -->
+    <section class="tab-panel active" id="panel-chat">
+      <div class="chat-container">
+        <div class="chat-header">
+          <h2>AI 游戏开发对话</h2>
+          <button class="btn btn-sm btn-outline" id="btnNewChat">+ 新建对话</button>
+        </div>
+        <!-- 消息列表 -->
+        <div class="chat-messages" id="chatMessages">
+          <button class="scroll-to-bottom hidden" id="btnScrollBottom" title="回到底部">↓</button>
+          <div class="chat-empty">
+            <div class="empty-icon">🤖</div>
+            <h3>欢迎使用AI游戏开发助手</h3>
+            <p>你可以问我任何关于游戏开发的问题：</p>
+            <div class="quick-questions">
+              <button class="quick-q" data-question="Unity中如何实现角色移动？">Unity中如何实现角色移动？</button>
+              <button class="quick-q" data-question="如何检测两个物体之间的碰撞？">如何检测两个物体之间的碰撞？</button>
+              <button class="quick-q" data-question="Unity中如何实现场景切换？">Unity中如何实现场景切换？</button>
+              <button class="quick-q" data-question="游戏中的状态机模式如何实现？">游戏中的状态机模式如何实现？</button>
+            </div>
+          </div>
+        </div>
+        <!-- 输入区域 -->
+        <div class="chat-input-area">
+          <textarea
+            class="chat-input"
+            id="chatInput"
+            placeholder="输入你的游戏开发问题，按 Enter 发送（Shift+Enter 换行）..."
+            rows="1"
+            maxlength="2000"
+          ></textarea>
+          <button class="btn btn-primary" id="btnSend" title="发送消息">
+            <span>发送</span>
+          </button>
+        </div>
+        <!-- 加载状态 -->
+        <div class="chat-loading hidden" id="chatLoading">
+          <span class="loading-spinner"></span>
+          <span>AI正在思考中...</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ──────── 代码生成模块 ──────── -->
+    <section class="tab-panel" id="panel-codeGen">
+      <div class="code-gen-container">
+        <div class="code-gen-header">
+          <h2>AI 游戏代码生成</h2>
+          <p class="code-gen-desc">描述你的游戏功能需求，AI将为你生成Unity C#脚本代码</p>
+        </div>
+        <!-- 需求输入区 -->
+        <div class="code-gen-form">
+          <label class="form-label">游戏功能需求描述</label>
+          <textarea
+            class="code-requirement-input"
+            id="codeRequirement"
+            placeholder="例如：实现一个2D平台跳跃游戏的玩家控制脚本，包含左右移动、跳跃、二段跳功能..."
+            rows="4"
+            maxlength="1500"
+          ></textarea>
+          <div class="code-gen-actions">
+            <span class="char-count" id="codeCharCount">0 / 1500</span>
+            <button class="btn btn-primary" id="btnGenerate">⚡ 生成代码</button>
+          </div>
+        </div>
+        <!-- 代码展示区 -->
+        <div class="code-output-area hidden" id="codeOutput">
+          <div class="code-output-header">
+            <h3>生成的代码</h3>
+            <button class="btn btn-sm btn-outline" id="btnCopyCode">📋 复制代码</button>
+          </div>
+          <pre class="code-block"><code id="codeContent"></code></pre>
+        </div>
+        <!-- 加载状态 -->
+        <div class="code-gen-loading hidden" id="codeGenLoading">
+          <span class="loading-spinner"></span>
+          <span>AI正在生成代码...</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ──────── 历史记录模块 ──────── -->
+    <section class="tab-panel" id="panel-history">
+      <div class="history-container">
+        <div class="history-header">
+          <h2>对话历史记录</h2>
+          <button class="btn btn-sm btn-outline" id="btnRefreshHistory">🔄 刷新</button>
+        </div>
+        <!-- 列表视图 -->
+        <div class="history-list-container" id="historyListContainer">
+          <div class="history-list" id="historyList">
+            <div class="history-empty">
+              <p>暂无对话记录，去 <a class="link" id="linkToChat">开始一段对话</a> 吧</p>
+            </div>
+          </div>
+        </div>
+        <!-- 详情视图（默认隐藏） -->
+        <div class="history-detail-container hidden" id="historyDetail">
+          <button class="btn btn-sm btn-back" id="btnBackToList">← 返回列表</button>
+          <div class="history-detail-content" id="historyDetailContent"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ──────── 项目管理模块 ──────── -->
+    <section class="tab-panel" id="panel-project">
+      <div class="project-container">
+        <div class="project-header">
+          <h2>项目管理</h2>
+          <button class="btn btn-primary btn-sm" id="btnAddProject">+ 新建项目</button>
+        </div>
+        <!-- 项目列表 -->
+        <div class="project-list" id="projectList">
+          <div class="project-empty">
+            <p>暂无项目，点击上方按钮创建你的第一个游戏项目</p>
+          </div>
+        </div>
+        <!-- 新建/编辑项目弹窗 -->
+        <div class="modal hidden" id="projectModal">
+          <div class="modal-overlay"></div>
+          <div class="modal-content">
+            <div class="modal-header">
+              <h3 id="modalTitle">新建项目</h3>
+              <button class="btn-close" id="btnCloseModal">×</button>
+            </div>
+            <form id="projectForm" class="modal-body">
+              <input type="hidden" id="projectId">
+              <div class="form-group">
+                <label class="form-label">项目名称 <span class="required">*</span></label>
+                <input type="text" class="form-input" id="projectName" placeholder="输入项目名称" maxlength="100" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">游戏类型</label>
+                <select class="form-input" id="projectGenre">
+                  <option value="2D">2D游戏</option>
+                  <option value="3D">3D游戏</option>
+                  <option value="other">其他</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">项目描述</label>
+                <textarea class="form-input form-textarea" id="projectDesc" placeholder="简要描述项目内容..." rows="3" maxlength="500"></textarea>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-outline" id="btnCancelModal">取消</button>
+                <button type="submit" class="btn btn-primary">保存</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ──────── 项目分析模块 ──────── -->
+    <section class="tab-panel" id="panel-analysis">
+      <div class="analysis-container">
+        <h2>Unity 项目分析</h2>
+        <p class="analysis-desc">输入Unity项目文件夹路径，AI将自动扫描项目文件并生成测试报告与优化方案</p>
+        <div class="analysis-form">
+          <div>
+            <label class="form-label">项目文件夹路径</label>
+            <input type="text" class="path-input" id="analysisProjectPath" placeholder="例如：F:/MyUnityProject" maxlength="500">
+            <p class="path-hint">💡 提示：在文件资源管理器中复制Unity项目根目录的完整路径，粘贴到此处</p>
+          </div>
+          <div class="mode-selector">
+            <label class="mode-label">
+              <input type="radio" name="analysisMode" value="full" id="analysisModeFull" checked> 📊 全部分析
+            </label>
+            <label class="mode-label">
+              <input type="radio" name="analysisMode" value="test" id="analysisModeTest"> 📋 仅测试报告
+            </label>
+            <label class="mode-label">
+              <input type="radio" name="analysisMode" value="optimize" id="analysisModeOptimize"> ⚡ 仅优化方案
+            </label>
+          </div>
+          <div class="analysis-actions">
+            <button class="btn btn-primary" id="btnAnalyze">🔍 开始分析</button>
+          </div>
+        </div>
+        <!-- 加载状态 -->
+        <div class="analysis-loading hidden" id="analysisLoading">
+          <span class="loading-spinner"></span>
+          <span id="analysisLoadingText">正在分析...</span>
+        </div>
+        <!-- 分析结果 -->
+        <div class="hidden" id="analysisResult" style="margin-top: 24px;">
+          <div id="summaryInfo"></div>
+          <div class="report-section">
+            <div class="report-section-header"><h3>📋 分析报告</h3></div>
+            <div class="report-body" id="reportContent"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ──────── 用户登录模块 ──────── -->
+    <section class="tab-panel" id="panel-auth">
+      <div class="auth-container">
+        <h2>🔐 用户登录</h2>
+        <!-- 登录表单 -->
+        <form class="auth-form" id="loginForm">
+          <div class="form-group">
+            <label class="form-label">用户名</label>
+            <input type="text" class="form-input" id="loginUsername" placeholder="输入用户名" maxlength="50">
+          </div>
+          <div class="form-group">
+            <label class="form-label">密码</label>
+            <input type="password" class="form-input" id="loginPassword" placeholder="输入密码" maxlength="128">
+          </div>
+          <button type="submit" class="btn btn-primary" id="btnLogin">登录</button>
+        </form>
+        <!-- 注册表单（默认隐藏） -->
+        <form class="auth-form hidden" id="registerForm">
+          <div class="form-group">
+            <label class="form-label">用户名 <span class="required">*</span></label>
+            <input type="text" class="form-input" id="regUsername" placeholder="至少3个字符" maxlength="50">
+          </div>
+          <div class="form-group">
+            <label class="form-label">密码 <span class="required">*</span></label>
+            <input type="password" class="form-input" id="regPassword" placeholder="至少4个字符" maxlength="128">
+          </div>
+          <div class="form-group">
+            <label class="form-label">确认密码 <span class="required">*</span></label>
+            <input type="password" class="form-input" id="regPasswordConfirm" placeholder="再次输入密码" maxlength="128">
+          </div>
+          <button type="submit" class="btn btn-primary" id="btnRegister">注册</button>
+        </form>
+        <!-- 状态消息 -->
+        <div class="auth-status hidden" id="authStatus"></div>
+        <!-- 切换链接 -->
+        <div class="auth-switch">
+          <span id="switchText">还没有账号？</span>
+          <a class="link" id="linkToRegister">立即注册</a>
+          <a class="link hidden" id="linkToLogin">返回登录</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════ 页脚 ═══════════════ -->
+  <footer class="footer">
+    <p>AI游戏开发辅助平台 &copy; 2026 — 让游戏开发更简单</p>
+  </footer>
+
+  <!-- ═══════════════ 脚本文件（依赖顺序加载） ═══════════════ -->
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/code-gen.js"></script>
+  <script src="js/history.js"></script>
+  <script src="js/project.js"></script>
+  <script src="js/analysis.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
